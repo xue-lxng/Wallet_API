@@ -8,9 +8,7 @@ from src.domain.exceptions import WalletNotFoundError
 from src.infra.models import OperationType, Transaction, Wallet
 
 
-async def deposit(
-    session: AsyncSession, wallet_id: uuid.UUID, amount: Decimal
-) -> Wallet:
+async def deposit(session: AsyncSession, wallet_id: uuid.UUID, amount: Decimal) -> Wallet:
     stmt = (
         select(Wallet)
         .where(Wallet.id == wallet_id)

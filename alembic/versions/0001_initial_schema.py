@@ -31,9 +31,7 @@ def upgrade() -> None:
             nullable=False,
         ),
         sa.PrimaryKeyConstraint("id"),
-        sa.CheckConstraint(
-            "cached_balance >= 0", name="ck_wallets_balance_non_negative"
-        ),
+        sa.CheckConstraint("cached_balance >= 0", name="ck_wallets_balance_non_negative"),
     )
 
     op.create_table(
@@ -76,9 +74,7 @@ def upgrade() -> None:
         ),
         sa.PrimaryKeyConstraint("key"),
     )
-    op.create_index(
-        "ix_idempotency_keys_created_at", "idempotency_keys", ["created_at"]
-    )
+    op.create_index("ix_idempotency_keys_created_at", "idempotency_keys", ["created_at"])
 
 
 def downgrade() -> None:

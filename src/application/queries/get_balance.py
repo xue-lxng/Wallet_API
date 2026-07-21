@@ -12,9 +12,7 @@ HISTORY_LIMIT = 100
 async def get_balance(
     session: AsyncSession, wallet_id: uuid.UUID
 ) -> tuple[Wallet, list[Transaction]]:
-    await session.connection(
-        execution_options={"isolation_level": "REPEATABLE READ"}
-    )
+    await session.connection(execution_options={"isolation_level": "REPEATABLE READ"})
 
     wallet = await session.get(Wallet, wallet_id)
     if wallet is None:

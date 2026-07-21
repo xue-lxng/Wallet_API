@@ -36,9 +36,7 @@ def test_amount_accepts_string_and_number_identically():
 def test_self_transfer_rejected():
     wallet_id = uuid.uuid4()
     with pytest.raises(ValidationError):
-        TransferRequest(
-            from_wallet_id=wallet_id, to_wallet_id=wallet_id, amount="1.0000"
-        )
+        TransferRequest(from_wallet_id=wallet_id, to_wallet_id=wallet_id, amount="1.0000")
 
 
 def test_transfer_between_different_wallets_accepted():

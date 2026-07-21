@@ -80,8 +80,6 @@ def test_amount_normalization_does_not_merge_different_sums():
 
 
 def test_hash_is_sha256_hex():
-    digest = _request_fingerprint(
-        fake_request(), {"payload": DepositRequest(amount="1")}
-    )
+    digest = _request_fingerprint(fake_request(), {"payload": DepositRequest(amount="1")})
     assert len(digest) == 64
     int(digest, 16)
